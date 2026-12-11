@@ -67,7 +67,7 @@ continue a run.
 
 ```bash
 python evaluate.py --npy_root /path/to/npy_test --data_root /path/to/PANORAMA \
-    --checkpoint confflow_panorama_unet_e424.pt --out_dir outputs/confflow_panorama
+    --checkpoint runs/confflow_panorama/model_best.pt --out_dir outputs/confflow_panorama
 ```
 
 Predictions are compared with the original labels resampled to 1 mm (nearest neighbour).
@@ -75,9 +75,6 @@ Per-case and average organ/tumor Dice, NSD (2 mm tolerance), IoU and HD95 are wr
 `metrics.csv`. Inference draws Gaussian noise for the Euler steps. The random generator is
 seeded once (`--seed 42`) and the cases run in the order of the test split file, so the
 results can be reproduced.
-
-The checkpoint used for the reported results is `confflow_panorama_unet_e424.pt`
-(epoch index 424); see the Releases page.
 
 ## Hyperparameters
 
